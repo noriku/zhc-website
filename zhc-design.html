@@ -18,7 +18,7 @@
 }
 #zhc-design *, #zhc-design *::before, #zhc-design *::after { box-sizing: border-box; }
 #zhc-design [hidden] { display: none !important; }
-#zhc-design .review { max-width: 900px; margin: 0 auto; padding: 24px 20px 0; }
+#zhc-design .review { max-width: 1040px; margin: 0 auto; padding: 24px 20px 0; }
 #zhc-design .review h1 { font-family: inherit; font-weight: 500; font-size: 16px; line-height: 1.6; margin: 0 0 8px; color: var(--zhc-ink); }
 #zhc-design .review p { font-size: 13px; line-height: 1.8; margin: 0; color: var(--zhc-muted); }
 #zhc-design .controls { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0 20px; }
@@ -27,13 +27,14 @@
 #zhc-design .controls button { padding: 9px 14px; min-height: 44px; border: 1px solid #c9bccb; border-radius: 6px; color: var(--zhc-deep); background: var(--zhc-paper); font-size: 13px; }
 #zhc-design .controls button:hover { background: var(--zhc-lilac); }
 #zhc-design button:focus-visible, #zhc-design a:focus-visible { outline: 3px solid #77567b; outline-offset: 4px; }
-#zhc-design .shell { width: 390px; max-width: 100%; margin: 0 auto; background: var(--zhc-paper); border: 1px solid var(--zhc-rule); border-radius: 3px; box-shadow: 0 16px 60px #4631490c; }
-#zhc-design .shell.wide { width: 900px; }
+#zhc-design .shell { width: 1040px; container-type: inline-size; container-name: zhcpage; max-width: 100%; margin: 0 auto; background: var(--zhc-paper); border: 1px solid var(--zhc-rule); border-radius: 3px; box-shadow: 0 16px 60px #4631490c; }
+#zhc-design .shell.wide { width: 1040px; }
+#zhc-design .shell.mobile-preview { width: 390px; }
 #zhc-design .notice { padding: 14px 22px; background: #eee7ed; border-bottom: 1px solid #dfd3df; color: #5b4b5e; font-size: 11px; line-height: 1.85; letter-spacing: .01em; }
 #zhc-design header { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 23px 24px; border-bottom: 1px solid var(--zhc-rule); background: var(--zhc-paper); }
 #zhc-design header strong { font: 500 31px/1 Georgia, "Times New Roman", serif; color: var(--zhc-deep); letter-spacing: .08em; }
 #zhc-design header nav { display: flex; flex-wrap: wrap; gap: 3px; padding: 4px; border: 1px solid #ddd0dd; border-radius: 26px; }
-#zhc-design header nav button { padding: 6px 12px; min-height: 36px; border: 0; border-radius: 20px; background: transparent; color: #645469; font-size: 12px; line-height: 1.5; }
+#zhc-design header nav button { padding: 6px 12px; min-height: 44px; border: 0; border-radius: 20px; background: transparent; color: #645469; font-size: 12px; line-height: 1.5; }
 #zhc-design header button[aria-pressed="true"] { background: var(--zhc-plum); color: #fff; }
 #zhc-design main { padding: 0; }
 #zhc-design .section { position: relative; isolation: isolate; margin: 0; padding: 42px 26px; border: 0; border-bottom: 1px solid var(--zhc-rule); }
@@ -75,7 +76,7 @@
 #zhc-design[lang="en"] main h2 { font-family: Georgia, "Times New Roman", serif; font-size: 26px; line-height: 1.45; letter-spacing: -.01em; }
 #zhc-design[lang="en"] main h3 { font-family: inherit; }
 #zhc-design[lang="en"] .section:first-child > p:first-of-type { font-size: 18px; line-height: 1.75; letter-spacing: 0; }
-#zhc-design .wide main { max-width: 680px; margin: auto; }
+#zhc-design .wide main { max-width: none; margin: 0; }
 @media (pointer: coarse) { #zhc-design header nav button { min-height: 44px; } }
 @media (max-width: 480px) {
   #zhc-design .review { padding: 18px 16px 0; }
@@ -104,10 +105,35 @@
 }
 
 #zhc-design { --zhc-doctor-photo: url("assets/ryuko-ishikawa-portrait.jpg"); }
-</style><style>#zhc-design .booking-email { margin: 0 0 18px; font-size: 15px; } #zhc-design .booking-email a { color: var(--zhc-deep); overflow-wrap: anywhere; text-underline-offset: 4px; }</style></head><body>
+</style><style>#zhc-design .booking-email { margin: 0 0 18px; font-size: 15px; } #zhc-design .booking-email a { color: var(--zhc-deep); overflow-wrap: anywhere; text-underline-offset: 4px; }</style><style>
+/* Responsive layout and keyboard access; approved clinical copy is unchanged. */
+#zhc-design .controls button[aria-pressed="true"] { background: var(--zhc-plum); color: #fff; border-color: var(--zhc-plum); }
+#zhc-design .notice { font-size: 12px; }
+#zhc-design .section[id] { scroll-margin-top: 24px; }
+#zhc-design .section[id]:focus-visible { outline: 3px solid var(--zhc-plum); outline-offset: -6px; }
+#zhc-design ruby rt { font-size: 12px; font-weight: 400; }
+@container zhcpage (min-width: 760px) {
+  #zhc-design .notice { padding-inline: 56px; }
+  #zhc-design header { padding: 28px 56px; }
+  #zhc-design .section { padding: 52px max(40px, calc(50cqw - 380px)); }
+  #zhc-design .section:first-child { padding-top: 56px; padding-bottom: 52px; }
+  #zhc-design main h1 { font-size: 44px; }
+  #zhc-design[lang="en"] main h1 { font-size: 46px; }
+  #zhc-design main h2 { font-size: 28px; }
+  #zhc-design[lang="en"] main h2 { font-size: 30px; }
+  #zhc-design .section:first-child .cta { max-width: 360px; }
+  #zhc-design .section:nth-child(3) { display: grid; grid-template-columns: 180px minmax(0, 1fr); column-gap: 32px; }
+  #zhc-design .section:nth-child(3) > .index,
+  #zhc-design .section:nth-child(3) > h2 { grid-column: 1 / -1; }
+  #zhc-design .section:nth-child(3) > .doctor-photo { grid-column: 1; grid-row: 3 / span 5; align-self: start; margin: 0; }
+  #zhc-design .section:nth-child(3) > p { grid-column: 2; min-width: 0; }
+  #zhc-design .section:last-child > .cta { max-width: 360px; }
+  #zhc-design footer { padding: 32px 56px; }
+}
+</style></head><body>
 <div id="zhc-design" lang="ja">
-<div class="review"><h1>スマホ版ワイヤーフレーム</h1><p>色・写真を決める前の構成確認用です。掲載順、見出しの大小、文章量、予約ボタンの位置をご確認ください。</p><div class="controls"><button type="button" onclick="document.querySelector('.shell').classList.remove('wide')">スマホ幅 390px</button><button type="button" onclick="document.querySelector('.shell').classList.add('wide')">広い画面で確認</button></div></div>
-<div class="shell"><div class="notice">構成確認用・未公開原稿 ／ ご予約はメールで受け付けます<br>英語版は現在の日本語原稿に合わせた確認用の案です。</div><header><strong>ZHC</strong><nav aria-label="Language"><button type="button" id="lang-ja" aria-pressed="true" onclick="setLanguage('ja')">日本語</button> <button type="button" id="lang-en" aria-pressed="false" onclick="setLanguage('en')">English</button></nav></header><main id="page-ja" lang="ja">
+<div class="review" lang="ja"><h1>スマホ版ワイヤーフレーム</h1><p>色・写真を決める前の構成確認用です。掲載順、見出しの大小、文章量、予約ボタンの位置をご確認ください。</p><div class="controls" role="group" aria-label="確認用の画面幅"><button type="button" data-preview="auto" aria-controls="zhc-page-shell" aria-pressed="true" onclick="setPreviewWidth('auto')">画面幅に合わせる</button><button type="button" data-preview="mobile" aria-controls="zhc-page-shell" aria-pressed="false" onclick="setPreviewWidth('mobile')">スマホ幅 390px</button><button type="button" data-preview="wide" aria-controls="zhc-page-shell" aria-pressed="false" onclick="setPreviewWidth('wide')">広い画面で確認</button></div></div>
+<div class="shell" id="zhc-page-shell"><div class="notice">構成確認用・未公開原稿 ／ ご予約はメールで受け付けます<br>英語版は現在の日本語原稿に合わせた確認用の案です。</div><header><strong>ZHC</strong><nav aria-label="Language"><button type="button" id="lang-ja" lang="ja" aria-controls="page-ja" aria-pressed="true" onclick="setLanguage('ja')">日本語</button> <button type="button" id="lang-en" lang="en" aria-controls="page-en" aria-pressed="false" onclick="setLanguage('en')">English</button></nav></header><main id="page-ja" lang="ja">
 <section class="section"><div class="index">01 / INTRODUCTION</div><h1>Zendo Health Center（ZHC）</h1>
 <p>日本とアメリカをつなぐ、こころのクリニックでは、Zoomによるオンライン診療をしています。</p>
 <a class="cta" href="#booking">ご予約・相談料を確認する</a><p class="small">ご予約はクリニック事務のMariさんへメールでご連絡ください。</p>
@@ -123,7 +149,7 @@
 <p>精神科医マレー・ボーエン博士が確立した「家族システムズ理論」の考え方を取り入れ、こころの問題を個人だけのものとして捉えず、家族との関係や生活環境も含めて考えます。ご本人の精神的な成長と、より安定した人間関係づくりを支援します。</p>
 <p>薬物療法は必要不可欠の場合を除いて、最小限にして、できれば使用をしません。お薬が必要と考えられる場合にも、その目的や効果、ほかの選択肢について丁寧に説明します。クライエントと相談しながら、薬の必要性を慎重に判断します。</p></section>
 <section class="section"><div class="index">05 / ZOOM</div><h2>Zoomによる診察</h2><p>石川医師はアメリカから診療を行うため、診察はZoomで行います。ご自宅など、安心してお話しできる場所から受診できます。</p><p>初診からオンラインでご相談いただけます。</p><p>ご自宅など、落ち着いて話せる場所からZoomで受診できます。通院に時間を取りにくい方や、日本・アメリカを行き来する方にもご利用いただけます。</p><p>予約 → 事前案内 → Zoomで診療</p><p>診療可能な地域・診療の可否は、お住まいの地域や状況により異なります。予約前にご確認ください。</p><p>診療日時：要相談。日本時間を基準に、時差を考慮して個別に調整します。</p></section>
-<section class="section" id="booking"><div class="index">06 / BOOKING</div><div class="fee"><p><strong>相談料について</strong></p><p>相談料については、クリニック事務のMariさんにお問い合わせください。個別の事情に応じた料金調整（スライディングスケール）が可能な場合があります。</p></div><p class="booking-email"><a href="mailto:consultation7yoyaku@gmail.com?subject=ZHC%20%E3%82%AA%E3%83%B3%E3%83%A9%E3%82%A4%E3%83%B3%E8%A8%BA%E7%99%82%E3%81%AE%E4%BA%88%E7%B4%84">consultation7yoyaku@gmail.com</a></p><a class="cta" href="mailto:consultation7yoyaku@gmail.com?subject=ZHC%20%E3%82%AA%E3%83%B3%E3%83%A9%E3%82%A4%E3%83%B3%E8%A8%BA%E7%99%82%E3%81%AE%E4%BA%88%E7%B4%84">メールで予約を申し込む</a><p class="annotation" id="booking-note" role="status">ボタンを押すとメールソフトが開きます。上記のアドレスをコピーして送信することもできます。支払方法・診療対象地域は確認中です。</p></section>
+<section class="section" id="booking" tabindex="-1"><div class="index">06 / BOOKING</div><div class="fee"><p><strong>相談料について</strong></p><p>相談料については、クリニック事務のMariさんにお問い合わせください。個別の事情に応じた料金調整（スライディングスケール）が可能な場合があります。</p></div><p class="booking-email"><a href="mailto:consultation7yoyaku@gmail.com?subject=ZHC%20%E3%82%AA%E3%83%B3%E3%83%A9%E3%82%A4%E3%83%B3%E8%A8%BA%E7%99%82%E3%81%AE%E4%BA%88%E7%B4%84">consultation7yoyaku@gmail.com</a></p><a class="cta" href="mailto:consultation7yoyaku@gmail.com?subject=ZHC%20%E3%82%AA%E3%83%B3%E3%83%A9%E3%82%A4%E3%83%B3%E8%A8%BA%E7%99%82%E3%81%AE%E4%BA%88%E7%B4%84">メールで予約を申し込む</a><p class="annotation" id="booking-note" role="status">ボタンを押すとメールソフトが開きます。上記のアドレスをコピーして送信することもできます。支払方法・診療対象地域は確認中です。</p></section>
 </main>
 <main id="page-en" lang="en" hidden>
 <section class="section"><div class="index">01 / INTRODUCTION</div><h1>Zendo Health Center (ZHC)</h1>
@@ -141,7 +167,7 @@
 <p>Drawing on Family Systems Theory, developed by psychiatrist Murray Bowen, we consider emotional difficulties in the context of family relationships and living circumstances, rather than viewing them solely as individual problems. This approach supports personal emotional growth and the development of more stable relationships.</p>
 <p>We aim to avoid medication whenever possible and keep its use to a minimum when it is essential. When medication may be appropriate, its purpose, potential benefits, and alternatives are explained carefully. The need for medication is assessed thoughtfully in consultation with each client.</p></section>
 <section class="section"><div class="index">05 / ZOOM</div><h2>Consultations via Zoom</h2><p>Dr. Ishikawa provides care from the United States, so consultations are conducted via Zoom. You can attend from your home or another private location where you feel comfortable talking.</p><p>You can consult us online from your first appointment.</p><p>Attend a Zoom consultation from your home or another quiet, private location. Online appointments may be convenient for people who find it difficult to make time for travel to a clinic, or who travel between Japan and the United States.</p><p>Book an appointment → Receive instructions → Meet via Zoom</p><p>Whether care can be provided depends on your location and individual circumstances. Please confirm your eligibility before booking.</p><p>Appointment times: by arrangement. Times are coordinated individually using Japan Standard Time (JST), taking time differences into account.</p></section>
-<section class="section" id="booking-en"><div class="index">06 / BOOKING</div><div class="fee"><p><strong>Consultation Fees</strong></p><p>Please contact Mari at the clinic office for information about consultation fees. Sliding scale fees may be available depending on individual circumstances.</p></div><p class="booking-email"><a href="mailto:consultation7yoyaku@gmail.com?subject=ZHC%20Online%20Appointment%20Request">consultation7yoyaku@gmail.com</a></p><a class="cta" href="mailto:consultation7yoyaku@gmail.com?subject=ZHC%20Online%20Appointment%20Request">Request an Appointment by Email</a><p class="annotation" id="booking-note-en" role="status">The button opens your email app. You can also copy the address above and send an email. Payment methods and eligible locations are awaiting confirmation.</p></section>
+<section class="section" id="booking-en" tabindex="-1"><div class="index">06 / BOOKING</div><div class="fee"><p><strong>Consultation Fees</strong></p><p>Please contact Mari at the clinic office for information about consultation fees. Sliding scale fees may be available depending on individual circumstances.</p></div><p class="booking-email"><a href="mailto:consultation7yoyaku@gmail.com?subject=ZHC%20Online%20Appointment%20Request">consultation7yoyaku@gmail.com</a></p><a class="cta" href="mailto:consultation7yoyaku@gmail.com?subject=ZHC%20Online%20Appointment%20Request">Request an Appointment by Email</a><p class="annotation" id="booking-note-en" role="status">The button opens your email app. You can also copy the address above and send an email. Payment methods and eligible locations are awaiting confirmation.</p></section>
 </main>
 <footer>Zendo Health Center（ZHC）<br><span id="footer-note">構成確認用ワイヤーフレーム · 本番サイトへの反映なし</span><span class="copyright">© 2026 Zendo Health Center. All rights reserved.</span></footer></div>
 
@@ -155,6 +181,16 @@ function setLanguage(lang){
  for(const l of ['ja','en'])document.getElementById('lang-'+l).setAttribute('aria-pressed',String(l===lang));
  document.getElementById('footer-note').textContent=lang==='en'?'Wireframe only · No changes to the live website':'構成確認用ワイヤーフレーム · 本番サイトへの反映なし';
  document.querySelector('.notice').innerHTML=lang==='en'?'Review draft only / Appointment requests are accepted by email.<br>English copy is a draft based on the current Japanese version.':'構成確認用・未公開原稿 ／ ご予約はメールで受け付けます<br>英語版は現在の日本語原稿に合わせた確認用の案です。';
+}
+
+function setPreviewWidth(mode){
+ if(!['auto','mobile','wide'].includes(mode))return;
+ const shell=document.getElementById('zhc-page-shell');
+ shell.classList.toggle('mobile-preview',mode==='mobile');
+ shell.classList.toggle('wide',mode==='wide');
+ for(const button of document.querySelectorAll('[data-preview]')){
+  button.setAttribute('aria-pressed',String(button.dataset.preview===mode));
+ }
 }
 </script></div>
 </body></html>
