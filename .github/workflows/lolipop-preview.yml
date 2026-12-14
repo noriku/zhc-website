@@ -1,0 +1,55 @@
+name: Lolipop preview
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - zhc-design.html
+      - assets/ryuko-ishikawa-portrait.jpg
+      - scripts/build_lolipop_preview.py
+      - scripts/deploy_lolipop_preview.py
+      - tests/test_lolipop_preview.py
+      - .github/workflows/lolipop-preview.yml
+
+permissions:
+  contents: read
+
+concurrency:
+  group: lolipop-preview
+  cancel-in-progress: false
+
+jobs:
+  preview:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out source
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+
+      - name: Test builder and restricted transfer
+        run: python3 -m unittest discover -s tests -v
+
+      - name: Build standalone review page
+        run: python3 scripts/build_lolipop_preview.py
+
+      - name: Check connection settings
+        id: connection
+        env:
+          LOLIPOP_FTP_HOST: ${{ secrets.LOLIPOP_FTP_HOST }}
+          LOLIPOP_FTP_USERNAME: ${{ secrets.LOLIPOP_FTP_USERNAME }}
+          LOLIPOP_FTP_PASSWORD: ${{ secrets.LOLIPOP_FTP_PASSWORD }}
+          LOLIPOP_FTP_DIRECTORY: ${{ vars.LOLIPOP_FTP_DIRECTORY }}
+        run: python3 scripts/deploy_lolipop_preview.py --check-config
+
+      - name: Transfer only the review page over FTPS
+        if: steps.connection.outputs.ready == 'true'
+        env:
+          LOLIPOP_FTP_HOST: ${{ secrets.LOLIPOP_FTP_HOST }}
+          LOLIPOP_FTP_USERNAME: ${{ secrets.LOLIPOP_FTP_USERNAME }}
+          LOLIPOP_FTP_PASSWORD: ${{ secrets.LOLIPOP_FTP_PASSWORD }}
+          LOLIPOP_FTP_DIRECTORY: ${{ vars.LOLIPOP_FTP_DIRECTORY }}
+        run: python3 scripts/deploy_lolipop_preview.py
