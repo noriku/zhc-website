@@ -1,4 +1,5 @@
 name: Lolipop preview
+run-name: "Lolipop preview (${{ github.event_name }})"
 
 on:
   workflow_dispatch:
