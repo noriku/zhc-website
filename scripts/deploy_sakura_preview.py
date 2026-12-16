@@ -34,13 +34,18 @@ def transfer(payload, env, ftp_factory=ftplib.FTP_TLS):
         raise ValueError("Only the generated noindex review page may be transferred")
     host, user, password = settings(env)
     with ftp_factory(context=ssl.create_default_context(), timeout=30) as ftp:
+        print("FTPS stage: connect", flush=True)
         ftp.connect(host, 21)
+        print("FTPS stage: authenticate with TLS", flush=True)
         ftp.login(user, password)
+        print("FTPS stage: encrypt data channel", flush=True)
         ftp.prot_p()
         ftp.set_pasv(True)
+        print("FTPS stage: open www directory", flush=True)
         ftp.cwd("www")
         if ftp.pwd().rstrip("/").split("/")[-1] != "www":
             raise ValueError("The www directory could not be verified; nothing was uploaded")
+        print("FTPS stage: upload review file", flush=True)
         ftp.storbinary("STOR " + REMOTE_NAME, io.BytesIO(payload))
         received = bytearray()
 
@@ -49,6 +54,7 @@ def transfer(payload, env, ftp_factory=ftplib.FTP_TLS):
                 raise ValueError("Review download exceeded the verification limit")
             received.extend(chunk)
 
+        print("FTPS stage: verify uploaded file", flush=True)
         ftp.retrbinary("RETR " + REMOTE_NAME, receive)
         if hashlib.sha256(received).digest() != hashlib.sha256(payload).digest():
             raise ValueError("Review upload verification failed")
@@ -88,6 +94,12 @@ if __name__ == "__main__":
     except ValueError as error:
         print(str(error), file=sys.stderr)
         sys.exit(1)
-    except ftplib.all_errors:
+    except ssl.SSLCertVerificationError:
+        print("FTPS certificate verification failed. Check the official server hostname; no insecure retry was attempted.", file=sys.stderr)
+        sys.exit(1)
+    except ftplib.all_errors as error:
+        code = str(error)[:3]
+        code = code if re.fullmatch(r"[0-9]{3}", code) else "unavailable"
+        print("Failure type: " + type(error).__name__ + "; FTP status: " + code, file=sys.stderr)
         print("Verified FTPS connection or transfer failed. Check Sakura settings and access restrictions. Credentials were not logged; no insecure retry was attempted.", file=sys.stderr)
         sys.exit(1)
