@@ -27,7 +27,7 @@ class SakuraPreviewTests(unittest.TestCase):
         context = factory.call_args.kwargs["context"]
         self.assertTrue(context.check_hostname)
         self.assertEqual(context.verify_mode, ssl.CERT_REQUIRED)
-        self.assertEqual([c[0] for c in ftp.method_calls], ["connect", "login", "prot_p", "set_pasv", "cwd", "pwd", "storbinary", "retrbinary"])
+        self.assertEqual([c[0] for c in ftp.method_calls], ["connect", "auth", "login", "prot_p", "set_pasv", "cwd", "pwd", "storbinary", "retrbinary"])
         ftp.cwd.assert_called_once_with("www")
         self.assertEqual(ftp.storbinary.call_args.args[0], "STOR zhc-preview.html")
         self.assertEqual(ftp.storbinary.call_args.args[1].getvalue(), PAYLOAD)

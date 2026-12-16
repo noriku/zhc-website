@@ -36,7 +36,9 @@ def transfer(payload, env, ftp_factory=ftplib.FTP_TLS):
     with ftp_factory(context=ssl.create_default_context(), timeout=30) as ftp:
         print("FTPS stage: connect", flush=True)
         ftp.connect(host, 21)
-        print("FTPS stage: authenticate with TLS", flush=True)
+        print("FTPS stage: negotiate TLS", flush=True)
+        ftp.auth()
+        print("FTPS stage: submit account credentials", flush=True)
         ftp.login(user, password)
         print("FTPS stage: encrypt data channel", flush=True)
         ftp.prot_p()
@@ -101,5 +103,14 @@ if __name__ == "__main__":
         code = str(error)[:3]
         code = code if re.fullmatch(r"[0-9]{3}", code) else "unavailable"
         print("Failure type: " + type(error).__name__ + "; FTP status: " + code, file=sys.stderr)
+        response = str(error).lower()
+        if "login incorrect" in response or "authentication failed" in response:
+            print("Server response category: login credentials rejected", file=sys.stderr)
+        elif any(word in response for word in ("ip address", "foreign", "country", "access denied", "not allowed")):
+            print("Server response category: access restriction; check hosting settings", file=sys.stderr)
+        elif "too many" in response:
+            print("Server response category: connection or attempt limit", file=sys.stderr)
+        else:
+            print("Server response category: unclassified; raw response withheld", file=sys.stderr)
         print("Verified FTPS connection or transfer failed. Check Sakura settings and access restrictions. Credentials were not logged; no insecure retry was attempted.", file=sys.stderr)
         sys.exit(1)
