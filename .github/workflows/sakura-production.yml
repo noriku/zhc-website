@@ -1,0 +1,47 @@
+name: Sakura production
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - scripts/build_production.py
+      - scripts/deploy_production.py
+      - tests/test_production.py
+      - .github/workflows/sakura-production.yml
+
+permissions:
+  contents: read
+
+concurrency:
+  group: sakura-preview
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out source
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - name: Test copy preservation and deployment boundaries
+        run: python3 -m unittest discover -s tests -v
+      - name: Build approved production site
+        run: python3 scripts/build_production.py
+      - name: Back up current files and publish over FTPS
+        env:
+          SAKURA_FTP_HOST: ${{ secrets.SAKURA_FTP_HOST }}
+          SAKURA_FTP_USERNAME: ${{ secrets.SAKURA_FTP_USERNAME }}
+          SAKURA_FTP_PASSWORD: ${{ secrets.SAKURA_FTP_PASSWORD }}
+        run: python3 scripts/deploy_production.py
+      - name: Preserve pre-deployment backup
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: sakura-before-production-${{ github.run_id }}-${{ github.run_attempt }}
+          path: build/production-backup/
+          if-no-files-found: ignore
+          retention-days: 30

@@ -3,15 +3,6 @@ run-name: "Lolipop preview (${{ github.event_name }})"
 
 on:
   workflow_dispatch:
-  push:
-    branches: [main]
-    paths:
-      - zhc-design.html
-      - assets/ryuko-ishikawa-portrait.jpg
-      - scripts/build_lolipop_preview.py
-      - scripts/deploy_lolipop_preview.py
-      - tests/test_lolipop_preview.py
-      - .github/workflows/lolipop-preview.yml
 
 permissions:
   contents: read
