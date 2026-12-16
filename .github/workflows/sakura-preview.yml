@@ -1,0 +1,50 @@
+name: Sakura preview
+run-name: "Sakura preview (${{ github.event_name }})"
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - zhc-design.html
+      - assets/ryuko-ishikawa-portrait.jpg
+      - scripts/build_lolipop_preview.py
+      - scripts/deploy_sakura_preview.py
+      - tests/test_sakura_preview.py
+      - .github/workflows/sakura-preview.yml
+
+permissions:
+  contents: read
+
+concurrency:
+  group: sakura-preview
+  cancel-in-progress: false
+
+jobs:
+  preview:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out source
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - name: Test builder and restricted transfer
+        run: python3 -m unittest discover -s tests -v
+      - name: Build standalone review page
+        run: python3 scripts/build_lolipop_preview.py
+      - name: Check Sakura connection settings
+        id: connection
+        env:
+          SAKURA_FTP_HOST: ${{ secrets.SAKURA_FTP_HOST }}
+          SAKURA_FTP_USERNAME: ${{ secrets.SAKURA_FTP_USERNAME }}
+          SAKURA_FTP_PASSWORD: ${{ secrets.SAKURA_FTP_PASSWORD }}
+        run: python3 scripts/deploy_sakura_preview.py --check-config
+      - name: Upload only the review page to Sakura over FTPS
+        if: steps.connection.outputs.ready == 'true'
+        env:
+          SAKURA_FTP_HOST: ${{ secrets.SAKURA_FTP_HOST }}
+          SAKURA_FTP_USERNAME: ${{ secrets.SAKURA_FTP_USERNAME }}
+          SAKURA_FTP_PASSWORD: ${{ secrets.SAKURA_FTP_PASSWORD }}
+        run: python3 scripts/deploy_sakura_preview.py
