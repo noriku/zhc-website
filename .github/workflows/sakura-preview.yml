@@ -1,4 +1,5 @@
 name: Sakura preview
+# Initial transfer requested after private connection settings were registered.
 run-name: "Sakura preview (${{ github.event_name }})"
 
 on:
