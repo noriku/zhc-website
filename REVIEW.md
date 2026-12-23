@@ -91,7 +91,7 @@ consultation7yoyaku@gmail.com
 
 メールで予約を申し込む
 
-ボタンを押すとメールソフトが開きます。上記のアドレスをコピーしてメールをお送りいただくこともできます。支払方法・診療対象地域は確認中です。
+ボタンを押すとメールソフトが開きます。上記のアドレスをコピーしてメールをお送りいただくこともできます。
 
 ---
 
@@ -182,4 +182,4 @@ consultation7yoyaku@gmail.com
 
 Request an Appointment by Email
 
-The button opens your email application. You can also copy the address above and send us an email. Payment methods and eligible locations are awaiting confirmation.
+The button opens your email application. You can also copy the address above and send us an email.
