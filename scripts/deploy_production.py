@@ -10,7 +10,7 @@ import sys
 from deploy_sakura_preview import MAX_BYTES, ROOT, settings, summary
 
 FILES = ('index.html', 'robots.txt', 'sitemap.xml')
-STAGING_SHA = '98df2f1d0731aa9b3ad92132c00e494ffb912dcfd94c4346352b5ec092dd1893'
+STAGING_SHA = '3cf0e696270af7458ac31010baae86a47175d4f05faa2774bee6de591e103d64'
 BACKUP = ROOT / 'build/production-backup'
 
 
